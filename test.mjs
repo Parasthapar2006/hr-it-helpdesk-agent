@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import { answer } from './agent.mjs';
 const cases = [
@@ -11,7 +11,7 @@ const cases = [
   ['How many leave days does E102 have left?','8 leave days'],
   ['What is the leave balance for E101?','12 leave days'],
   ['What is the leave balance for E999?','No employee record'],
-  ['What is the capital of France?','could not find an answer']
+  ['What is the capital of France?','only help with HR and IT']
 ];
 for (const [question,expected] of cases) {
   test(question,async()=>{
@@ -19,3 +19,4 @@ for (const [question,expected] of cases) {
     assert.ok(result.answer.includes(expected),JSON.stringify(result));
   });
 }
+

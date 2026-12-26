@@ -13,10 +13,11 @@ body{font:16px system-ui;background:#f2f5fa;color:#17283c;margin:0}main{max-widt
 const chat=document.querySelector('#chat'), q=document.querySelector('#q'), status=document.querySelector('#status');
 function add(label,text){const a=document.createElement('article');a.textContent=label+': '+text;chat.append(a);}
 async function ask(question){
-  add('You',question);q.value='';
+  q.value='';
   try{
     const r=await fetch('/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question})});
     const data=await r.json();if(!r.ok) throw Error(data.error);
+    add('You',data.question);
     add('Helpdesk',data.answer+(data.sources.length?'\nSources: '+data.sources.join(', '):''));
     if(document.querySelector('#voice').checked && 'speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(data.answer));}
   }catch(e){add('Error',e.message);}

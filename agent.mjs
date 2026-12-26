@@ -1,11 +1,17 @@
 import { retrieve } from './retrieval.mjs';
+import { checkInput, redact, UNKNOWN } from './guardrails.mjs';
 export const employees = { E101:12, E102:8, E103:15 };
 export function route(question) {
   if (/\b(create|open|raise)\b.*\bticket\b/i.test(question)) return 'ticket';
   if (/\bE\d{3}\b/i.test(question) && /\b(leave|balance|days)\b/i.test(question)) return 'balance';
   return 'policy';
 }
-export async function answer(question, {pool, mcp} = {}) {
+export async function answer(input, deps = {}) {
+  const {question, refusal} = checkInput(input);
+  const result = refusal ? {answer:refusal,sources:[]} : await handle(question, deps);
+  return {...result, answer:redact(result.answer), question};
+}
+async function handle(question, {pool, mcp}) {
   const kind = route(question);
   if (kind === 'balance') {
     const id = question.match(/\bE\d{3}\b/i)[0].toUpperCase();
@@ -21,8 +27,7 @@ export async function answer(question, {pool, mcp} = {}) {
     return {answer:'Ticket '+result.id+' created.',sources:['Helpdesk ticket tool']};
   }
   const hits = await retrieve(question,pool);
-  if (!hits.length || hits[0].score < 0.22)
-    return {answer:'I could not find an answer in the HR/IT policies. Please contact the helpdesk.',sources:[]};
+  if (!hits.length || hits[0].score < 0.22) return {answer:UNKNOWN,sources:[]};
   const p = hits[0];
   return {answer:p.body,sources:[p.id+' — '+p.title]};
 }
