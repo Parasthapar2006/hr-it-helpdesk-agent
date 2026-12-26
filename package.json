@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
-    "test": "node --test test.mjs"
+    "test": "node --test test.mjs",
+    "test:integration": "node integration-pglite.mjs"
   },
   "dependencies": {
     "@langchain/langgraph": "^0.2.0",
@@ -16,5 +19,10 @@
   },
   "overrides": {
     "js-tiktoken": "1.0.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
+    "@electric-sql/pglite-socket": "^0.3.5"
   }
 }

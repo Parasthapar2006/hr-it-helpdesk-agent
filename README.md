@@ -43,6 +43,12 @@ This is an extractive prototype with simple routing and lexical embeddings. It d
 
 Run `node --test test.mjs` or `npm test`. The tests cover the local demo path. The database/MCP path requires Docker and installed dependencies.
 
+For an additional automated integration check, run `npm ci` followed by
+`npm run test:integration`. This starts an in-memory PGlite PostgreSQL-compatible
+server with pgvector on port 55432. It exercises LangGraph, vector retrieval,
+the MCP leave lookup and ticket persistence. It does not replace testing the
+Docker Compose PostgreSQL deployment.
+
 | Question | Answer |
 | --- | --- |
 | What is the annual leave policy? | Full-time employees receive 20 annual leave days per calendar year. Check your employee leave balance for remaining days. Carryover is limited to 5 days and expires on March 31. [HR-01] |

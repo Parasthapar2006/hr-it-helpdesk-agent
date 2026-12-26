@@ -7,7 +7,7 @@ export async function connectMcp() {
   return {
     async call(name,args) {
       const result = await client.callTool({name,arguments:args});
-      if (result.isError) throw new Error('MCP tool failed');
+      if (result.isError) throw new Error('MCP tool failed: '+(result.content?.[0]?.text ?? 'unknown error'));
       return JSON.parse(result.content[0].text);
     },
     close:()=>client.close()
