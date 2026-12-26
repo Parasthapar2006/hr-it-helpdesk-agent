@@ -10,7 +10,7 @@ body{font:16px system-ui;background:#f2f5fa;color:#17283c;margin:0}main{max-widt
 <form id="form"><input id="q" placeholder="Ask a question" required><button>Send</button><button type="button" id="mic">Speak</button></form>
 <p><label><input type="checkbox" id="voice" checked> Read answers aloud</label></p><small id="status"></small></main>
 <script>
-const chat=document.querySelector('#chat'), q=document.querySelector('#q'), status=document.querySelector('#status');
+const chat=document.querySelector('#chat'), q=document.querySelector('#q'), status=document.querySelector('#status'), mic=document.querySelector('#mic');
 function add(label,text){const a=document.createElement('article');a.textContent=label+': '+text;chat.append(a);}
 async function ask(question){
   q.value='';
@@ -24,11 +24,16 @@ async function ask(question){
 }
 document.querySelector('#form').onsubmit=e=>{e.preventDefault();ask(q.value);};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
-document.querySelector('#mic').onclick=()=>{
+mic.onclick=()=>{
   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Speech){status.textContent='Speech recognition unavailable in this browser. Use Chrome or Edge.';return;}
-  const rec=new Speech();rec.lang='en-US';rec.onstart=()=>status.textContent='Listening…';
-  rec.onresult=e=>{status.textContent='';ask(e.results[0][0].transcript);};
-  rec.onerror=e=>status.textContent='Microphone error: '+e.error;rec.onend=()=>{if(status.textContent==='Listening…')status.textContent='';};rec.start();
+  speechSynthesis.cancel();
+  const rec=new Speech();rec.lang='en-US';
+  let heard='', failed=false;
+  rec.onstart=()=>{mic.disabled=true;status.textContent='Listening…';};
+  rec.onresult=e=>{heard=e.results[e.results.length-1][0].transcript;};
+  rec.onerror=e=>{failed=true;status.textContent='Microphone error: '+e.error;};
+  rec.onend=()=>{mic.disabled=false;if(!failed)status.textContent='';if(heard)ask(heard);};
+  rec.start();
 };
 </script></html>
