@@ -1,0 +1,8 @@
+[
+  {"id":"HR-01","title":"Annual leave","body":"Full-time employees receive 20 annual leave days per calendar year. Check your employee leave balance for remaining days. Carryover is limited to 5 days and expires on March 31."},
+  {"id":"HR-02","title":"Sick leave","body":"Employees receive 10 paid sick days per year. Notify your manager on the first day of illness. A medical certificate is required after 3 consecutive sick days."},
+  {"id":"HR-03","title":"Remote work","body":"Employees may work remotely up to 3 days per week with manager approval. Coordinate office days with your team."},
+  {"id":"IT-01","title":"Password reset","body":"For a password reset, use the employee self-service portal and select Forgot password. If you cannot access the portal, contact the IT helpdesk."},
+  {"id":"IT-02","title":"Laptop requests","body":"For a new laptop or replacement, submit an IT equipment ticket with your department and business reason. Standard delivery takes 5 business days."},
+  {"id":"IT-03","title":"VPN access","body":"To request VPN access, submit an IT access ticket with your manager's approval. IT typically processes requests within 2 business days."}
+]
